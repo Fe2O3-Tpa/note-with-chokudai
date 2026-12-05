@@ -1,0 +1,29 @@
+.note-with-chokudai pre {
+    display: block;
+
+    font-size: 7px;
+}
+
+.note-with-chokudai p {
+    font-size: 20px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.note-with-chokudai {
+    position: fixed;
+
+    top: 7.5%;
+    right: 6%;
+    z-index: 15;
+    background-color: rgba(0.6 0.6 0.6 / 0.07);
+    max-width: 15em;
+}
+
+.note-with-chokudai:hover {
+    filter: brightness(0.9);
+}
+
+.note-with-chokudai-prompt {
+    display: inline;
+}

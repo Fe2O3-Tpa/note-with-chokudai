@@ -1,0 +1,53 @@
+# note with chokudai
+
+ページの右上にchokudaiのAAと、ユーザーが自由に設定できるメモを表示するユーザースクリプトです。
+
+## Features
+
+- **chokudai AA**: ページの右上にchokudaiのアスキーアートを表示します。
+- **カスタムメモ**: AAのすぐ下に、ユーザーが設定したメモを表示できます。
+- **簡単な設定**: chokudaiのアスキーアートをクリックするとメモが変更できます。
+
+## Preview
+
+![Preview](./docs/image/スクリーンショット 2026-12-05 134620.png)
+
+## Installation
+
+1. Tampermonkeyなどのユーザースクリプトマネージャをインストール
+2. []()を開く
+3. スクリプトをインストール
+
+## Usage
+
+1. chokudaiのアスキーアートをクリックすると設定が表示される
+2. 出現した入力欄にメモを入力する
+3. submitをクリック
+
+設定したメモは、chokudaiのAAのすぐ下に表示されます。
+
+## Configuration
+
+| 項目 | 説明 |
+|---|---|
+| メモ | 再読込みしても保存されます |
+
+## Supported Sites
+
+`atcoder.jp/*`にマッチするURLで起動します。
+
+## Development
+
+```bash
+git clone https://github.com/Fe2O3-Tpa/note-with-chokudai.git
+cd ./note-with-chokudai
+npm install
+npm run dev
+```
+
+## ChangeLog
+- 1.0.0: 公開。
+
+## License
+
+MIT
