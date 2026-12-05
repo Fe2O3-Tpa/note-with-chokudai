@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,3 +28,22 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Publish
+        run: |
+          mkdir -p /tmp/built
+          cp dist/note-with-chokudai.user.js /tmp/built/
+
+          cd /tmp/built
+          git init
+          git checkout -b built
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add .
+          git commit -m "Build userscript"
+          git push --force \
+            https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git \
+            built
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
