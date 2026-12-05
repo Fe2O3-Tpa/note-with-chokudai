@@ -15,7 +15,7 @@
 ## Installation
 
 1. Tampermonkeyなどのユーザースクリプトマネージャをインストール
-2. []()を開く
+2. [このリンク](https://raw.githubusercontent.com/Fe2O3-Tpa/note-with-chokudai/built/note-with-chokudai.user.js)を開く
 3. スクリプトをインストール
 
 ## Usage
