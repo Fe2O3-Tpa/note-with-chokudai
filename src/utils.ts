@@ -22,27 +22,27 @@ export function floatElement(element: HTMLElement, {
 export async function prompt(question?: string, appendEl?: Node) {
     return new Promise((resolve, reject) => {
         if (document.querySelector(".note-with-chokudai-prompt")) {
-            reject(new Error("The form has already been created."));
+            reject("The form has already been created.");
+            console.log("The form has already been created.");
             return;
         }
         // prompt container setting
         const container = document.createElement("div");
         const inner = document.createElement("div");
-        const input = document.createElement("input");
+        const textarea = document.createElement("textarea");
         const submitButton = document.createElement("button");
 
         container.className = "note-with-chokudai-prompt"
-        input.type = "text";
         submitButton.textContent = "submit";
 
         (appendEl ?? document.body).appendChild(container);
         container.appendChild(new Text(question ?? ""));
         container.appendChild(inner);
-        inner.appendChild(input);
+        inner.appendChild(textarea);
         inner.appendChild(submitButton);
 
         submitButton.onclick = () => {
-            resolve(input.value);
+            resolve(textarea.value);
             container.remove();
         };
     });
