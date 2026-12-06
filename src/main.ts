@@ -14,7 +14,8 @@ import { GM } from "vite-plugin-monkey/dist/client"
 
     chokudaiPre.textContent = `${[...linesChokudai].join("\n")}`;
     const reloadNote = async () => {
-        belowChokudai.textContent = await GM.getValue("note") ?? (() => { GM.setValue("note", initialNote); return initialNote })();
+        const note: string = await GM.getValue("note") ?? (() => { GM.setValue("note", initialNote); return initialNote })();
+        belowChokudai.innerHTML = note.replaceAll("\n", "<br>");
     };
     reloadNote();
 
