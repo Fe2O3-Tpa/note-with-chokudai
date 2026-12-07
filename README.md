@@ -10,7 +10,7 @@
 
 ## Preview
 
-![Preview](./docs/image/スクリーンショット 2026-12-05 134620.png)
+![Preview](./docs/image/preview.png)
 
 ## Installation
 
