@@ -1,7 +1,7 @@
 ---
 name: General
 about: 汎用的に使うIssue
-title: [prefix]: したい
+title: "[prefix]: したい"
 labels: ""
 assignees: ""
 
