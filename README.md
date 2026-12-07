@@ -53,6 +53,7 @@ npm run dev
 - https://github.com/lisonge/vite-plugin-monkey
 - https://github.com/vitejs/vite
 - TypeScript
+- アスキーアート：[AI補助付きAtCoder](https://greasyfork.org/ja/scripts/539951)
 
 ## License
 
