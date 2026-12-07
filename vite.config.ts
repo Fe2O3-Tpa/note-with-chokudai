@@ -18,7 +18,22 @@ export default defineConfig({
                 grant: [
                     "GM.getValue",
                     "GM.setValue",
-                ]
+                ],
+
+            },
+            build: {
+                externalGlobals: {
+                    marked: [
+                        'marked',
+                        (version) =>
+                            `https://cdn.jsdelivr.net/npm/marked@${version}/lib/marked.umd.js`,
+                    ],
+                    dompurify: [
+                        'DOMPurify',
+                        (version) =>
+                            `https://cdn.jsdelivr.net/npm/dompurify@${version}/dist/purify.min.js`,
+                    ],
+                },
             },
         }),
     ],
