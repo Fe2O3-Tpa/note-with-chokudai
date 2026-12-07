@@ -49,6 +49,11 @@ npm run dev
 - 1.1.0: 複数行に渡るメモを保存できるようになった。
 - 1.0.0: 公開。
 
+## Credit
+https://github.com/lisonge/vite-plugin-monkey
+https://github.com/vitejs/vite
+TypeScript
+
 ## License
 
 MIT
