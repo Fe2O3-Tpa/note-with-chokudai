@@ -50,9 +50,9 @@ npm run dev
 - 1.0.0: 公開。
 
 ## Credit
-https://github.com/lisonge/vite-plugin-monkey
-https://github.com/vitejs/vite
-TypeScript
+- https://github.com/lisonge/vite-plugin-monkey
+- https://github.com/vitejs/vite
+- TypeScript
 
 ## License
 
