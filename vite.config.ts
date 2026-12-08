@@ -10,7 +10,7 @@ export default defineConfig({
                 namespace: "x.com/Chugakusei_man",
                 author: "Prrapp",
                 license: "MIT",
-                version: "1.2.0",
+                version: "1.2.1",
                 description: "you can view the notes you've created yourself with chokudai watching over you",
                 match: [
                     "atcoder.jp/*",
