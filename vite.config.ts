@@ -10,7 +10,7 @@ export default defineConfig({
                 namespace: "x.com/Chugakusei_man",
                 author: "Prrapp",
                 license: "MIT",
-                version: "1.2.0",
+                version: "1.2.1",
                 description: "you can view the notes you've created yourself with chokudai watching over you",
                 match: [
                     "atcoder.jp/*",
@@ -32,6 +32,11 @@ export default defineConfig({
                         'DOMPurify',
                         (version) =>
                             `https://cdn.jsdelivr.net/npm/dompurify@${version}/dist/purify.min.js`,
+                    ],
+                    'marked-katex-extension': [
+                        'markedKatex',
+                        (version) =>
+                            `https://cdn.jsdelivr.net/npm/marked-katex-extension@${version}/lib/index.umd.js`,
                     ],
                 },
             },
