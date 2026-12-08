@@ -33,6 +33,11 @@ export default defineConfig({
                         (version) =>
                             `https://cdn.jsdelivr.net/npm/dompurify@${version}/dist/purify.min.js`,
                     ],
+                    'marked-katex-extension': [
+                        'markedKatex',
+                        (version) =>
+                            `https://cdn.jsdelivr.net/npm/marked-katex-extension@${version}/lib/index.umd.js`,
+                    ],
                 },
             },
         }),
