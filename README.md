@@ -55,6 +55,9 @@ npm run dev
 ## Credit
 - https://github.com/lisonge/vite-plugin-monkey
 - https://github.com/vitejs/vite
+- https://github.com/cure53/DOMPurify
+- https://github.com/markedjs/marked
+- https://github.com/UziTech/marked-katex-extension
 - TypeScript
 - アスキーアート：[AI補助付きAtCoder](https://greasyfork.org/ja/scripts/539951)
 
