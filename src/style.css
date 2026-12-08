@@ -20,7 +20,7 @@
     max-width: 15em;
 }
 
-.note-with-chokudai:hover {
+.note-with-chokudai pre:hover {
     filter: brightness(0.9);
 }
 
