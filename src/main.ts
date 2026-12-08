@@ -2,6 +2,11 @@ import { floatDistance, floatDuration, initialNote, linesChokudai } from "./cons
 import { floatElement, prompt } from "./utils";
 import stylesheet from "./style.css?raw";
 import { GM } from "vite-plugin-monkey/dist/client"
+import { marked } from "marked";
+import DOMPurify from "dompurify"
+import markedKatex from "marked-katex-extension";
+
+marked.use(markedKatex());
 
 (() => {
     const chokudai = document.createElement("div");
@@ -13,9 +18,11 @@ import { GM } from "vite-plugin-monkey/dist/client"
     chokudai.className = "note-with-chokudai";
 
     chokudaiPre.textContent = `${[...linesChokudai].join("\n")}`;
+
     const reloadNote = async () => {
         const note: string = await GM.getValue("note") ?? (() => { GM.setValue("note", initialNote); return initialNote })();
-        belowChokudai.innerHTML = note.replaceAll("\n", "<br>");
+        const parsed = await marked.parse(note);
+        belowChokudai.innerHTML = DOMPurify.sanitize(parsed);
     };
     reloadNote();
 
