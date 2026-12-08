@@ -4,6 +4,9 @@ import stylesheet from "./style.css?raw";
 import { GM } from "vite-plugin-monkey/dist/client"
 import { marked } from "marked";
 import DOMPurify from "dompurify"
+import markedKatex from "marked-katex-extension";
+
+marked.use(markedKatex());
 
 (() => {
     const chokudai = document.createElement("div");
