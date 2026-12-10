@@ -47,7 +47,7 @@ marked.use(markedKatex());
         const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
         const width = Math.max(1, chokudai.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
         const height = Math.max(1, chokudai.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
-        chokudaiPre.style.fontSize = `${Math.max(1, Math.min(width / widestLine, height / (lines.length * lineHeight)) * parseFloat(style.fontSize))}px`;
+        chokudaiPre.style.fontSize = `${Math.max(1, Math.min(width / widestLine, height / (lines.length * lineHeight)) * parseFloat(style.fontSize)) * 0.90}px`;
     };
     new ResizeObserver(fitChokudai).observe(chokudai);
     fitChokudai();
