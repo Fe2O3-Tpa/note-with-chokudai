@@ -47,7 +47,6 @@ marked.use(markedKatex());
         resizeHandle.setPointerCapture(event.pointerId);
         const startWidth = chokudai.getBoundingClientRect().width;
         const startHeight = chokudai.getBoundingClientRect().height;
-        const startTop = chokudai.getBoundingClientRect().top;
         let deltaX = 0;
         let deltaY = 0;
         const move = (moveEvent: PointerEvent) => {
@@ -59,8 +58,6 @@ marked.use(markedKatex());
             const height = Math.max(100, startHeight - deltaY);
             chokudai.style.width = `${width}px`;
             chokudai.style.height = `${height}px`;
-            // Keep the bottom edge anchored while the bottom-left handle moves.
-            chokudai.style.top = `${startTop + startHeight - height}px`;
         };
         const stop = () => {
             resizeHandle.removeEventListener("pointermove", move);
