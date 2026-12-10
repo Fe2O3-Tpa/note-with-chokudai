@@ -18,6 +18,7 @@
 
 .note-with-chokudai {
     position: fixed;
+    transform: translateX(var(--note-with-chokudai-float-x, 0px));
 
     top: 7.5%;
     right: 6%;
