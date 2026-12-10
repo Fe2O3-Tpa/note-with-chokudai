@@ -18,6 +18,16 @@ marked.use(markedKatex());
     chokudai.className = "note-with-chokudai";
     chokudai.tabIndex = 0;
 
+    void GM.getValue<{ width?: number; height?: number }>("containerSize").then(size => {
+        if (!size) return;
+        if (typeof size.width === "number" && Number.isFinite(size.width)) {
+            chokudai.style.width = `${Math.max(120, size.width)}px`;
+        }
+        if (typeof size.height === "number" && Number.isFinite(size.height)) {
+            chokudai.style.height = `${Math.max(100, size.height)}px`;
+        }
+    });
+
     const resizeHandle = document.createElement("button");
     resizeHandle.className = "note-with-chokudai-resize";
     resizeHandle.type = "button";
@@ -63,6 +73,10 @@ marked.use(markedKatex());
             resizeHandle.removeEventListener("pointermove", move);
             resizeHandle.removeEventListener("pointerup", stop);
             resizeHandle.removeEventListener("pointercancel", stop);
+            void GM.setValue("containerSize", {
+                width: chokudai.getBoundingClientRect().width,
+                height: chokudai.getBoundingClientRect().height,
+            });
         };
         resizeHandle.addEventListener("pointermove", move);
         resizeHandle.addEventListener("pointerup", stop);
