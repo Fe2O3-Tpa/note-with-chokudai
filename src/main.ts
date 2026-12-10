@@ -16,8 +16,52 @@ marked.use(markedKatex());
     chokudai.appendChild(belowChokudai);
 
     chokudai.className = "note-with-chokudai";
+    chokudai.tabIndex = 0;
+
+    const resizeHandle = document.createElement("button");
+    resizeHandle.className = "note-with-chokudai-resize";
+    resizeHandle.type = "button";
+    resizeHandle.setAttribute("aria-label", "メモ欄の大きさを変更");
+    chokudai.appendChild(resizeHandle);
 
     chokudaiPre.textContent = `${[...linesChokudai].join("\n")}`;
+
+    const fitChokudai = () => {
+        const style = getComputedStyle(chokudaiPre);
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+        if (!context) return;
+        context.font = style.font;
+        const lines = chokudaiPre.textContent!.split("\n");
+        const widestLine = Math.max(...lines.map(line => context.measureText(line).width));
+        const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
+        const width = Math.max(1, chokudai.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+        const height = Math.max(1, chokudai.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
+        chokudaiPre.style.fontSize = `${Math.max(1, Math.min(width / widestLine, height / (lines.length * lineHeight)) * parseFloat(style.fontSize))}px`;
+    };
+    new ResizeObserver(fitChokudai).observe(chokudai);
+    fitChokudai();
+
+    resizeHandle.addEventListener("pointerdown", event => {
+        event.preventDefault();
+        resizeHandle.setPointerCapture(event.pointerId);
+        const startX = event.clientX;
+        const startY = event.clientY;
+        const startWidth = chokudai.getBoundingClientRect().width;
+        const startHeight = chokudai.getBoundingClientRect().height;
+        const move = (moveEvent: PointerEvent) => {
+            chokudai.style.width = `${Math.max(120, startWidth + startX - moveEvent.clientX)}px`;
+            chokudai.style.height = `${Math.max(100, startHeight + startY - moveEvent.clientY)}px`;
+        };
+        const stop = () => {
+            resizeHandle.removeEventListener("pointermove", move);
+            resizeHandle.removeEventListener("pointerup", stop);
+            resizeHandle.removeEventListener("pointercancel", stop);
+        };
+        resizeHandle.addEventListener("pointermove", move);
+        resizeHandle.addEventListener("pointerup", stop);
+        resizeHandle.addEventListener("pointercancel", stop);
+    });
 
     const reloadNote = async () => {
         const note: string = await GM.getValue("note") ?? (() => { GM.setValue("note", initialNote); return initialNote })();
