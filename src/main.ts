@@ -55,7 +55,7 @@ marked.use(markedKatex());
             deltaX += moveEvent.movementX;
             deltaY += moveEvent.movementY;
             const width = Math.max(120, startWidth - deltaX);
-            const height = Math.max(100, startHeight - deltaY);
+            const height = Math.max(100, startHeight + deltaY);
             chokudai.style.width = `${width}px`;
             chokudai.style.height = `${height}px`;
         };
