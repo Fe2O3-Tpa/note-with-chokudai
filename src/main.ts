@@ -11,7 +11,7 @@ marked.use(markedKatex());
 (() => {
     const chokudai = document.createElement("div");
     const chokudaiPre = document.createElement("pre");
-    const belowChokudai = document.createElement("p");
+    const belowChokudai = document.createElement("div");
     chokudai.appendChild(chokudaiPre);
     chokudai.appendChild(belowChokudai);
 
