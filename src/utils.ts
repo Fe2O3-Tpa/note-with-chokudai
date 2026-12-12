@@ -11,7 +11,7 @@ export function floatElement(element: HTMLElement, {
         // -1 ～ 1 の範囲で滑らかに往復
         const x = distance * Math.cos(progress * Math.PI);
 
-        element.style.transform = `translateX(${x}px)`;
+        element.style.setProperty("--note-with-chokudai-float-x", `${x}px`);
 
         requestAnimationFrame(animate);
     }

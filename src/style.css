@@ -1,7 +1,9 @@
 .note-with-chokudai>pre {
     display: block;
-
     font-size: 7px;
+    line-height: 1;
+    white-space: pre;
+    margin: 0;
 }
 
 .note-with-chokudai>pre:hover {
@@ -16,12 +18,30 @@
 
 .note-with-chokudai {
     position: fixed;
+    transform: translateX(var(--note-with-chokudai-float-x, 0px));
 
     top: 7.5%;
     right: 6%;
     z-index: 15;
     background-color: rgba(0.6 0.6 0.6 / 0.07);
-    max-width: 15em;
+    width: 240px;
+    height: 220px;
+    box-sizing: border-box;
+    padding: 8px;
+    overflow: auto;
+}
+
+.note-with-chokudai-resize {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(45deg, #777 0 35%, transparent 36%);
+    cursor: nesw-resize;
+    touch-action: none;
 }
 
 .note-with-chokudai-prompt {
